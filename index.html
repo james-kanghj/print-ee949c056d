@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>비공개 인쇄 자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6ecee,#0c171b);--ink:light-dark(#13283a,#e4ecef);--mute:light-dark(#4a5c66,#a3b4ba);--panel:light-dark(#ffffff,#14252b);--line:light-dark(#cfd9dd,#28393f);--band:#0d4c52;--acc:#b3262e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+#lock{min-height:100vh;display:grid;place-items:center;background:var(--band);padding:20px}
+#lock form{background:#fff;color:#13283a;border-radius:12px;padding:32px 28px;width:min(100%,380px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#lock h1{font-size:26px;margin:0 0 6px;line-height:1.2}
+#lock p{margin:0 0 18px;color:#4a5c66;font-size:15px}
+#lock label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+#lock input{width:100%;font:inherit;font-size:18px;min-height:48px;padding:0 14px;border:1px solid #b9c8cd;border-radius:8px;background:#fff;color:#13283a}
+#lock button{width:100%;margin-top:12px;font:inherit;font-size:17px;font-weight:700;min-height:48px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+#lock button:disabled{opacity:.6;cursor:wait}
+#err{margin:12px 0 0;min-height:1.5em;color:var(--acc);font-size:14px}
+.top{background:var(--band);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:36px 20px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+h1.t{font-size:clamp(32px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#cfe5e6;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 22px;padding:0;list-style:none;font-size:15px;color:#e8f3f3}
+.facts b{font-size:26px;margin-right:4px}
+.big{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;font:inherit;font-size:18px;font-weight:700;border:0;border-radius:10px;background:#fff;color:var(--band);cursor:pointer}
+.big:disabled{cursor:wait;opacity:.85}
+.note{margin:10px 0 0;font-size:14px;color:#cfe5e6}
+.how{background:#fff;color:#13283a;border-radius:10px;padding:18px 20px}
+.how h2{font-size:17px;margin:0 0 8px}
+.how ol{margin:0;padding-left:20px;font-size:15px}
+.how li{margin:4px 0}
+.how kbd{font:600 13px/1 "Noto Sans KR",sans-serif;background:#eef3f4;border:1px solid #c9d6da;border-radius:4px;padding:2px 6px}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+main h2{font-size:24px;margin:0 0 4px}
+main>p{margin:0 0 18px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:light-dark(#d5dfe2,#22343a);object-fit:cover}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .m{font-size:13px;color:var(--mute)}
+.card h3{font-size:18px;line-height:1.3;margin:0}
+.card .n{font-size:14px;margin:2px 0 10px}
+.card .n b{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font:inherit;font-size:15px;font-weight:500;border-radius:8px;border:1px solid var(--band);background:var(--band);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{cursor:wait;opacity:.75}
+.btn:focus-visible,.big:focus-visible,#lock input:focus-visible,#lock button:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr);padding:28px 16px 24px}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form id="f">
+    <h1>비공개 인쇄 자료</h1>
+    <p>비밀번호를 입력하면 열립니다.</p>
+    <label for="pw">비밀번호</label>
+    <input id="pw" type="password" autocomplete="off" required autofocus>
+    <button id="go" type="submit">열기</button>
+    <p id="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="top"><div class="in">
+  <div>
+    <h1 class="t" id="ttl"></h1>
+    <p class="sub">주차별 강의 슬라이드 · A4 가로 한 장에 4쪽씩</p>
+    <ul class="facts">
+      <li><b id="nSl"></b>슬라이드</li>
+      <li><b id="nSh"></b>면</li>
+      <li>양면 <b id="nDx"></b>장</li>
+    </ul>
+    <button class="big" type="button" data-p="pdf/all_4up.bin">전체 4쪽 모아찍기 PDF 열기</button>
+    <p class="note">전체 1~14주차가 들어 있는 PDF 하나(약 15MB)입니다. 주차가 바뀌면 새 면에서 시작합니다.</p>
+  </div>
+  <section class="how" aria-label="인쇄 방법">
+    <h2>인쇄하는 법</h2>
+    <ol>
+      <li><b>전체 4쪽 모아찍기 PDF 열기</b>를 누르면 새 탭에 PDF가 열립니다.</li>
+      <li>PDF 화면에서 <kbd>Ctrl</kbd>+<kbd>P</kbd> (Mac은 <kbd>⌘</kbd>+<kbd>P</kbd>).</li>
+      <li><b>양면 인쇄</b>를 켜고 <b>짧은 가장자리로 넘기기</b>를 고릅니다. 가로 문서라 이렇게 해야 책처럼 넘어갑니다.</li>
+      <li>배율은 기본(맞춤) 그대로 둡니다. 이미 4쪽씩 들어 있으니 시트당 페이지 수는 <b>1</b>로 둡니다.</li>
+      <li>일부 주차만 찍으려면 아래 카드의 <b>전체본 쪽 번호</b>를 페이지 칸에 적거나, 그 주차 파일을 따로 엽니다.</li>
+    </ol>
+  </section>
+</div></header>
+
+<main>
+  <h2>주차별 파일</h2>
+  <p>4쪽 모아찍기는 바로 인쇄용이고, 원본은 슬라이드 한 장이 한 쪽입니다.</p>
+  <div class="grid" id="grid"></div>
+</main>
+</div>
+<script>
+{
+const SALT = "07ae186cac54a764967f4984c366c081", ITER = 600000;
+const $ = s => document.getElementById(s);
+const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let KEY = null;
+
+const derive = async pw => {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt: hex(SALT), iterations: ITER, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+};
+const fetchBuf = async (path, onp) => {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const total = +r.headers.get("content-length") || 0;
+  if (!onp || !r.body || !total) return new Uint8Array(await r.arrayBuffer());
+  const rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await rd.read();
+    if (done) break;
+    parts.push(value); got += value.length; onp(Math.min(got / total, 1));
+  }
+  const buf = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf;
+};
+const dec = async (b, k = KEY) => new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: b.subarray(0, 12)}, k, b.subarray(12)));
+const blobUrl = async (path, type) => URL.createObjectURL(new Blob([await dec(await fetchBuf(path))], {type}));
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("err"), go = $("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "이 브라우저에서는 열 수 없습니다. 최신 Chrome이나 Edge를 쓰세요."; return; }
+  go.disabled = true; err.textContent = "확인 중…";
+  try {
+    const k = await derive($("pw").value);
+    const m = JSON.parse(new TextDecoder().decode(await dec(await fetchBuf("manifest.bin"), k)));
+    KEY = k;
+    $("pw").value = "";
+    start(m);
+  } catch (x) {
+    err.textContent = x && x.name === "OperationError" ? "비밀번호가 맞지 않습니다." : "열 수 없습니다. 인터넷 연결을 확인하세요.";
+    go.disabled = false;
+    $("pw").select();
+  }
+});
+
+function start(M) {
+  const W = M.weeks;
+  document.title = M.title + " · 인쇄용";
+  $("ttl").textContent = M.title;
+  $("nSl").textContent = M.slides;
+  $("nSh").textContent = M.sheets;
+  $("nDx").textContent = Math.ceil(M.sheets / 2);
+  $("lock").hidden = true;
+  $("app").hidden = false;
+
+  $("grid").innerHTML = W.map(w => `
+    <article class="card">
+      <img id="th-${esc(w.id)}" alt="${esc(w.w)}주차 첫 슬라이드" width="384" height="216">
+      <div class="b">
+        <span class="m">${esc(w.w)}주차 · ${esc(w.c)}</span>
+        <h3>${esc(w.t)}</h3>
+        <span class="n">${esc(w.n)}쪽 → <b>${esc(w.s)}면</b> · 전체본 ${esc(w.from)}–${esc(w.to)}쪽</span>
+        <div class="row">
+          <button class="btn" type="button" data-p="pdf/${esc(w.id)}_4up.bin">4쪽 모아찍기</button>
+          <button class="btn alt" type="button" data-p="pdf/${esc(w.id)}.bin">원본</button>
+        </div>
+      </div>
+    </article>`).join("");
+
+  for (const w of W) blobUrl(`thumb/${w.id}.bin`, "image/png").then(u => { $("th-" + w.id).src = u; }, () => {});
+
+  const cache = {};
+  const openPdf = async btn => {
+    const path = btn.dataset.p;
+    if (cache[path]) { if (!window.open(cache[path], "_blank")) location.href = cache[path]; return; }
+    if (btn.disabled) return;
+    const w = window.open("", "_blank");
+    if (w) try { w.document.title = "불러오는 중"; w.document.body.style.font = "18px sans-serif"; w.document.body.textContent = "PDF 불러오는 중… 이 탭을 닫지 마세요."; } catch (e) {}
+    const label = btn.textContent;
+    btn.disabled = true;
+    try {
+      const b = await fetchBuf(path, p => { btn.textContent = "불러오는 중 " + Math.round(p * 100) + "%"; });
+      btn.textContent = "여는 중…";
+      cache[path] = URL.createObjectURL(new Blob([await dec(b)], {type: "application/pdf"}));
+      btn.disabled = false;
+      if (w && !w.closed) { w.location.href = cache[path]; btn.textContent = label; }
+      else btn.textContent = "준비 완료 · 눌러서 열기";
+    } catch (e) {
+      if (w) w.close();
+      btn.disabled = false;
+      btn.textContent = "열지 못했습니다 · 다시 누르기";
+    }
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-p]");
+    if (b) openPdf(b);
+  });
+}
+}
+</script>
+</body>
+</html>
